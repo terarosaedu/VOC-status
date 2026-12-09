@@ -86,7 +86,7 @@
         .bg-blue { background-color: #4a81d4; }
         .bg-dark { background-color: #1c3664; }
         .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 15px; width: 100%; }
-        .table-responsive table { margin-top: 0; min-width: 480px; }
+        .table-responsive table { margin-top: 0; min-width: 520px; }
 
         /* 고객 / 내부 품질 이슈 박스 */
         .issue-box { border: 2px solid #231815; background-color: #fff; padding: 25px; border-radius: 8px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
@@ -101,6 +101,7 @@
         .internal-issue-box { border: 2px solid #1c3664; background-color: #fff; padding: 20px; border-radius: 8px; margin-top: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .internal-issue-box h2 { color: #1c3664; font-size: 18px; margin: 0 0 12px 0; font-weight: bold; display: flex; align-items: center; gap: 8px; }
         .internal-summary { background-color: #f8f9fa; padding: 12px 15px; border-radius: 6px; margin-bottom: 15px; font-size: 13.5px; color: #333; border-left: 4px solid #1c3664; line-height: 1.5; letter-spacing: -0.3px; }
+        .internal-core-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d5dce6; font-size: 13px; color: #2c3e50; line-height: 1.6; }
         .internal-list { list-style: none; padding: 0; margin: 0; }
         .internal-list li { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #eee; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
         .internal-list li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
@@ -153,12 +154,13 @@
 
         <div class="title-banner">
             <div>
-                <h1 id="title-month">VOC 현황 . 2026년 10월</h1>
+                <h1 id="title-month">VOC 현황 . 2026년 11월</h1>
                 <p>EDUCATION & SERVICE TEAM</p>
             </div>
             <div style="width: 100%; max-width: 200px;">
                 <select id="monthSelector" class="month-select">
-                    <option value="10월" selected>2026년 10월</option>
+                    <option value="11월" selected>2026년 11월</option>
+                    <option value="10월">2026년 10월</option>
                     <option value="9월">2026년 9월</option>
                     <option value="8월">2026년 8월</option>
                     <option value="7월">2026년 7월</option>
@@ -268,7 +270,7 @@
                             <thead>
                                 <tr>
                                     <th class="row-header" style="border: none;"></th>
-                                    <th class="month-header">1월</th><th class="month-header">2월</th><th class="month-header">3월</th><th class="month-header">4월</th><th class="month-header">5월</th><th class="month-header">6월</th><th class="month-header">7월</th><th class="month-header">8월</th><th class="month-header">9월</th><th class="month-header">10월</th>
+                                    <th class="month-header">1월</th><th class="month-header">2월</th><th class="month-header">3월</th><th class="month-header">4월</th><th class="month-header">5월</th><th class="month-header">6월</th><th class="month-header">7월</th><th class="month-header">8월</th><th class="month-header">9월</th><th class="month-header">10월</th><th class="month-header">11월</th>
                                 </tr>
                             </thead>
                             <tbody id="monthly-trend-table-body">
@@ -477,7 +479,6 @@
                     ]
                 }
             },
-            // 💡 10월 데이터 추가 
             "10월": {
                 titleMonth: "VOC 현황 . 2026년 10월",
                 kpi: {
@@ -515,6 +516,47 @@
                         { category: "품질 불량", text: "<span class='oem-badge'>OEM</span>커팅티라미수 16건·73개(시럽 과다) / 쇼콜라크런치케이크 15건·101개(외관·형태 불량) / 사과 5건·8개(부패) / 피칸아몬드데니쉬 1건·12개(형태 불량) / 크로와상 1건·6개(규격 불량)", color: "#f39c12" },
                         { category: "파손·변형", text: "시그니처 피칸파이 5건·13개(변형) / 쇼콜라크런치케이크 4건·11개(파손) / 당근케이크 1건·10개(파손) / 커피콩초콜릿무스 1건·12개(포장재 제거 시 표면 손상)", color: "#34495e" },
                         { category: "식품 안전", text: "한글표시사항 훼손·미부착 7건·9개(뺑오쇼콜라 4 / 베이킹소다 2 / 말차분말·잠봉오트·크로와상 각 1) / 소비기한 관련 2건·2개(액상 에스프레소·캐모마일 각 1)", color: "#9b59b6" }
+                    ]
+                }
+            },
+            // 💡 11월 데이터 추가
+            "11월": {
+                titleMonth: "VOC 현황 . 2026년 11월",
+                kpi: {
+                    totalClaim: "469", mtdClaimText: "[MTD] 클레임 31건",
+                    online: "319", onlineYoy: "▼ YoY -8.1% 감소", onlineYoyColor: "#0056b3", mtdOnlineText: "[MTD] 13건",
+                    store: "133", storeYoy: "▼ YoY -0.7% 감소", storeYoyColor: "#0056b3", mtdStoreText: "[MTD] 14건",
+                    adcp: "9", mtdAdcpText: "[MTD] 2건"
+                },
+                channel: { labels: ['전화', '홈페이지', '챗봇', '이메일'], data: [71.5, 17.5, 10.9, 0.1], counts: [10785, 2635, 1651, 14], colors: ['#1c3664', '#4a7c59', '#f3a683', '#dcdde1'] },
+                dept: {
+                    labels: ['생산팀', '영업팀', '구매전략팀', '이커머스팀&IT팀', '알랭뒤카스운영팀'], 
+                    data: [222, 111, 77, 42, 9], 
+                    colors: ['#eb7a2b', '#3b5f9e', '#3b5f9e', '#3b5f9e', '#3b5f9e'],
+                    details: [
+                        "오제공(누락) 139 · 원두품질 33 · 배송불만 31 · 원두포장불량 14 · 원두이물 5",
+                        "이용불편 37 · 오제공 30 · 불친절&응대미흡 24 · 메뉴품질 6 · 대기불만 5 · 음료이물 3 · 베이커리(자체생산) 이물질 2 · 점포위생 2 · 고객피해 2",
+                        "상품품질 74 · 이물질 3",
+                        "시스템불편 24 · 프로모션 8 · 사이트이용불편 10",
+                        "오제공 5 · 초콜릿 훼손 1 · 오결제 1 · 환불정책안내미흡 1 · 소비기한불만 1"
+                    ]
+                },
+                managementPoint: "생산팀 222건(전체 48.2%) 집중 관리 · 오제공(누락) 139건이 최다 발생 유형",
+                onlinePie: { labels: ['오제공(누락)', '상품품질', '배송불만', '원두품질', '시스템불편', '프로모션', '이용불편', '원두 포장품질', '원두이물', '상품이물'], data: [44, 18, 10, 10, 7, 2, 3, 4, 2, 0.3], counts: [139, 56, 31, 31, 24, 8, 10, 14, 5, 1], colors: ['#4a81d4', '#1c3664', '#85929e', '#2c3e50', '#5dade2', '#f4d03f', '#e67e22', '#95a5a6', '#e74c3c', '#c0392b'] },
+                storePie: { labels: ['매장이용불편', '오제공(누락)', '불친절&응대미흡', '상품품질(MD, OEM)', '메뉴품질', '대기불만', '음료이물', '고객피해', '베이커리이물', '점포위생', '원두품질'], data: [28, 23, 18, 15, 5, 4, 2, 1, 1, 1, 2], counts: [37, 30, 24, 20, 6, 5, 3, 2, 2, 2, 2], colors: ['#4a81d4', '#eb7a2b', '#f1c40f', '#a4b0be', '#16a085', '#3498db', '#2ecc71', '#e74c3c', '#9b59b6', '#34495e', '#7f8c8d'] },
+                issues: [
+                    { category: "다발생", icon: "🚨", color: "#CE0019", items: [ "원두 포장 품질 불만 4건 (원두 봉투 오염·외관 불량 2 · 우천으로 인한 원두 침수 1 · 봉투 개봉 상태 배송 1)", "드립백&머그 세트 머그 불량 3건" ] },
+                    { category: "점포 서비스", icon: "🏪", color: "#2980b9", items: [ "이용 불편 8건 (포스코센터점 좌석 선점·음료 및 샌드위치 품질·누락 2 / 경주점 신발 분실 후속 대응 미흡·주차요원 응대 3 / 사천해변점 음료 캐리어 파손 1 / 광화문점 테라오더 운영 미흡 1 / 수영점 소독제 비산으로 인한 목 따가움 1)", "오제공·누락 3건 (IFC몰점·청주지웰시티점 오제공 각 1 · 현대아울렛 동대문점 케이크 누락 1)", "대기 불만 1건 (포스코센터점 음료 제공 지연 및 픽업 알림 누락)" ] },
+                    { category: "품질·안전", icon: "🛡️", color: "#d35400", items: [ "원두 품질 불만 2건 (에스프레소 블렌드 향미 1 · 파나마 보케테 호세 카투라 워시드 향미 1)", "점포 발생 상품 품질 1건 (예술의전당점 피칸파이 시트 오버쿠킹·탄맛)", "점포 메뉴 품질 1건 (수영점 핸드드립 및 라테류 품질 저하)", "B2B 포장 품질 불량 2건 (클래식 에스프레소 프로 원두 봉투 파손 1 · 코스트코 드립백 필터 포장 불량 1)" ] },
+                    { category: "기타", icon: "📌", color: "#7f8c8d", items: [ "자사몰 오제공·누락 3건 (누락 2 · 오제공 1)", "자사몰 이용 불편 1건 (수신 차단 후 알림 지속 발송)", "ADCP 점포 초콜릿 제품 오제공 2건" ] }
+                ],
+                internalIssues: {
+                    summary: "<strong>■ 11월 총계 217건 · 1,011개</strong> <span style='color:#1c3664; font-weight:600;'>(품질 84건·637개 | 이물 7건·8개 | 파손·변형 51건·184개 | 식품안전 19건·55개 | 오입고·미입고 56건·127개)</span><br><span style='color: #666; font-size: 12.5px; display: inline-block; margin-top: 5px;'>※ 점포 사전 발견 이슈 기준이며, 아래는 주요 관리 이슈를 선별하여 기재</span><div class='internal-core-box'><strong>■ 핵심 관리 이슈</strong><br>• <strong>반복 발생:</strong> 커팅티라미수 34건·233개(시럽 함량 과다·부족), 쇼콜라크런치케이크 17건·119개(물결무늬 불량·파우더 부족)<br>• <strong>불량 수량 과다:</strong> 브릭 바움쿠헨 4건·109개(구움색 불량)<br>• <strong>식품안전:</strong> 뺑오쇼콜라 9건·25개(한글표시사항 훼손), 에스프레소 원액 9건·25개(소비기한 임박 입고)</div>",
+                    items: [
+                        { category: "이물", text: "<span class='oem-badge'>OEM</span>시그니처 피칸파이 2건·2개(비닐) / 퀸아망 1건·2개(검정색 이물) / 당근케이크 1건·1개(머리카락) / 팥앙금빵 1건·1개(종이) / 올리브치아바타 1건·1개(철심) / 커피콩초콜릿무스 1건·1개(고무)", color: "#e74c3c" },
+                        { category: "품질 불량", text: "<span class='oem-badge'>OEM</span>커팅티라미수 34건·233개 / 쇼콜라크런치케이크 17건·119개(포장 불량 1건·1개 포함) / 브릭 바움쿠헨 4건·109개 / 바닐라빈크로핀 1건·105개 / 커피콩초콜릿무스 8건·32개", color: "#f39c12" },
+                        { category: "파손·변형", text: "유자콩무스케이크 14건·53개(파손·변형) / 커피콩초콜릿무스 10건·21개(파손) / 시그니처 피칸파이 9건·18개(파손) / 밀크아이스크림 2건·60개(변형)", color: "#34495e" },
+                        { category: "식품 안전", text: "한글표시사항 관련 14건·30개(뺑오쇼콜라 25개 / 유기농 말차 분말 2개 / 쇼콜라 사브레·크로와상·피칸아몬드데니쉬 각 1개) / 소비기한 관련 5건·25개(에스프레소 원액 17개 / 건조 꽃모양 배칩 8개)", color: "#9b59b6" }
                     ]
                 }
             }
@@ -555,29 +597,17 @@
                 }, maintainAspectRatio: false 
             };
 
-            const legendMarginPlugin = {
-                id: 'legendMargin',
-                beforeInit(chart) {
-                    const originalFit = chart.legend.fit;
-                    chart.legend.fit = function fit() {
-                        originalFit.bind(chart.legend)();
-                        this.height += 15;
-                    }
-                }
-            };
-
             onlinePieChart = new Chart(document.getElementById('onlinePieChart'), { type: 'doughnut', data: { datasets: [{}] }, options: pieOptions });
             storePieChart = new Chart(document.getElementById('storePieChart'), { type: 'doughnut', data: { datasets: [{}] }, options: pieOptions });
 
             monthlyTrendChart = new Chart(document.getElementById('monthlyTrendChart'), {
                 type: 'line',
                 data: {
-                    // 💡 10월 빈 프레임 세팅
-                    labels: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월'],
+                    labels: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월'],
                     datasets: [
-                        { type: 'line', label: '점당 클레임 건수', data: [0.20, 0.16, 0.45, 0.32, 0.32, 0.42, 0.26, 0.63, 0.55, 0.41], borderColor: '#1c3664', backgroundColor: '#1c3664', borderWidth: 3, tension: 0, yAxisID: 'y1', order: 1, datalabels: { anchor: 'start', align: 'bottom', color: '#1c3664', font: { size: isMobile() ? 10 : 12, weight: 'bold' }, offset: 5 } },
-                        { type: 'line', label: '클레임', data: [45, 37, 35, 31, 21, 57, 65, 50, 57, 40], borderColor: '#4a81d4', backgroundColor: '#4a81d4', borderWidth: 3, tension: 0, yAxisID: 'y', order: 2, datalabels: { anchor: 'end', align: 'top', color: '#4a81d4', font: { size: isMobile() ? 10 : 12, weight: 'bold' }, offset: 5 } },
-                        { type: 'bar', label: '이물질 건수', data: [45, 69, 33, 27, 23, 16, 24, 19, 13, 5], backgroundColor: '#dcdde1', barThickness: isMobile() ? 15 : 25, yAxisID: 'y', order: 3, datalabels: { anchor: 'end', align: 'bottom', color: '#333', font: { size: isMobile() ? 10 : 12, weight: 'bold' } } }
+                        { type: 'line', label: '점당 클레임 건수', data: [0.20, 0.16, 0.45, 0.32, 0.32, 0.42, 0.26, 0.63, 0.55, 0.41, 0.37], borderColor: '#1c3664', backgroundColor: '#1c3664', borderWidth: 3, tension: 0, yAxisID: 'y1', order: 1, datalabels: { anchor: 'start', align: 'bottom', color: '#1c3664', font: { size: isMobile() ? 10 : 12, weight: 'bold' }, offset: 5 } },
+                        { type: 'line', label: '클레임', data: [45, 37, 35, 31, 21, 57, 65, 50, 57, 40, 31], borderColor: '#4a81d4', backgroundColor: '#4a81d4', borderWidth: 3, tension: 0, yAxisID: 'y', order: 2, datalabels: { anchor: 'end', align: 'top', color: '#4a81d4', font: { size: isMobile() ? 10 : 12, weight: 'bold' }, offset: 5 } },
+                        { type: 'bar', label: '이물질 건수', data: [45, 69, 33, 27, 23, 16, 24, 19, 13, 5, 7], backgroundColor: '#dcdde1', barThickness: isMobile() ? 15 : 25, yAxisID: 'y', order: 3, datalabels: { anchor: 'end', align: 'bottom', color: '#333', font: { size: isMobile() ? 10 : 12, weight: 'bold' } } }
                     ]
                 },
                 options: { 
@@ -681,10 +711,10 @@
                 `;
             }).join('');
             
-            // 💡 10월 하단 문구 업데이트 적용 완료
             let exclusionText = "";
             if (monthKey === "9월") exclusionText = `<div style="font-size: 12px; color: #888; margin-top: 15px; margin-left: 5px;">※ 누적 클레임 398건 중 본사 자체 클레임 6건 제외 (책임부서별 집계 392건)</div>`;
             if (monthKey === "10월") exclusionText = `<div style="font-size: 12px; color: #888; margin-top: 15px; margin-left: 5px;">※ 누적 클레임 438건 중 본사 자체 클레임 6건 제외 (책임부서별 집계 432건)</div>`;
+            if (monthKey === "11월") exclusionText = `<div style="font-size: 12px; color: #888; margin-top: 15px; margin-left: 5px;">※ 누적 클레임 469건 중 본사 자체 클레임 8건 제외 (책임부서별 집계 461건)</div>`;
 
             document.getElementById('custom-dept-chart-container').innerHTML = barsHtml + exclusionText;
 
@@ -788,20 +818,17 @@
                 internalContainer.style.display = 'none';
             }
 
-            // 💡 월별 추이 데이터 필터링 렌더링 추가
             renderMonthlyTrendTable(monthKey);
         }
 
-        // 💡 10월 선택 시 1월~10월까지 나오게 하고, 9월 이전은 해당 월까지만 테이블 렌더링
         function renderMonthlyTrendTable(monthKey) {
             const tableBody = document.getElementById('monthly-trend-table-body');
-            const monthKeys = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월'];
+            const monthKeys = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월'];
             let currentIdx = monthKeys.indexOf(monthKey);
             
-            // 데이터 매핑
-            const row1Data = [45, 69, 33, 27, 23, 16, 24, 19, 13, 5];
-            const row2Data = [45, 37, 35, 31, 21, 57, 65, 50, 57, 40];
-            const row3Data = [0.20, 0.16, 0.45, 0.32, 0.32, 0.42, 0.26, 0.63, 0.55, 0.41];
+            const row1Data = [45, 69, 33, 27, 23, 16, 24, 19, 13, 5, 7];
+            const row2Data = [45, 37, 35, 31, 21, 57, 65, 50, 57, 40, 31];
+            const row3Data = [0.20, 0.16, 0.45, 0.32, 0.32, 0.42, 0.26, 0.63, 0.55, 0.41, 0.37];
 
             let row1Html = `<th class="row-header"><span class="legend-box bg-gray"></span>이물질 건수</th>`;
             let row2Html = `<th class="row-header"><span class="legend-line bg-blue"></span>클레임</th>`;
